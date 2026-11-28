@@ -1,3 +1,5 @@
+export const categorias = ['Madera', 'Metal', 'Pintura', 'Abrasivo', 'Adhesivo']
+
 export const materialesIniciales = [
   {
     id: 'mat-01',

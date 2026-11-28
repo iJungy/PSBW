@@ -11,3 +11,25 @@ export const disponible = (material) => !material.reservado
 export const normalizar = (texto) => {
     return texto.trim().toLowerCase()
 }
+
+export const duplicados = (materiales, nuevo) =>{
+    materiales.some(
+        (material) => 
+            normalizar(material.nombre) === normalizar(nuevo.nombre) &&
+            normalizar(material.ubicacion) === normalizar(nuevo.ubicacion),
+    )
+}
+
+export const filtrarMaterial = (materiales,filtro) =>{
+    const busqueda = normalizar(filtro.busqueda)
+
+    return materiales.filter((material) =>{
+        const cNombre = normalizar(material.nombre).includes(busqueda)
+        const cCategoria = filtro.categoria === 'Todas' || material.categoria === filtro.categoria
+        const cDisponibilidad = !filtro.soloDisponibles || disponible(material)
+
+        return cNombre && cCategoria && cDisponibilidad
+    })
+}
+
+export const crearId = () => `math-${Date.now()} - ${Math.random().toString(36).slice(2,8)}`
