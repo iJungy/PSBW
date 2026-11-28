@@ -26,6 +26,16 @@ function App() {
     setMateriales((actuales) => [...actuales,nuevoMaterial])
   }
 
+  const cambiarReserva = (id) => {
+    setMateriales((actuales) =>
+      actuales.map((material) =>
+        material.id === id
+          ? { ...material, reservado: !material.reservado }
+          : material,
+      ),
+    )
+  }
+
   const limpiarfiltros = () => setFiltros(filtrosIniciales)
 
   return (
@@ -47,6 +57,7 @@ function App() {
             materiales={materialesFiltrados}
             idSeleccionado={idSeleccionado}
             onVerDetalle={setIdSeleccionado}
+            onCambiarReserva={cambiarReserva}
           />
         </div>
 
@@ -54,6 +65,7 @@ function App() {
           idSeleccionado={idSeleccionado}
           material={materialSeleccionado}
           onCerrar={() => setIdSeleccionado(null)}
+          onCambiarReserva={cambiarReserva}
         />
       </main>
     </div>
